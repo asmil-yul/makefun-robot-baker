@@ -105,13 +105,17 @@ ell(330, 812, 700, 872, fill=(120, 74, 40, 90))
 # here only the loaf, one big oval tilted like a leaning tower
 loaf = Image.new("RGBA", (W, W), (0, 0, 0, 0))
 ld = ImageDraw.Draw(loaf)
-ld.ellipse(box(408, 96, 664, 322), fill=(198, 126, 64, 255), outline=(146, 86, 40, 255), width=sc(6))
-ld.ellipse(box(452, 66, 660, 196), fill=(188, 116, 58, 255), outline=(146, 86, 40, 255), width=sc(5))
+ld.ellipse(box(392, 92, 676, 330), fill=(198, 126, 64, 255), outline=(146, 86, 40, 255), width=sc(6))
+ld.ellipse(box(448, 52, 676, 198), fill=(188, 116, 58, 255), outline=(146, 86, 40, 255), width=sc(5))
+# drooping right cheek: the loaf sags hard on one side, so the
+# lopsided gag reads even at thumbnail size
+ld.ellipse(box(560, 196, 716, 348), fill=(192, 120, 60, 255), outline=(146, 86, 40, 255), width=sc(6))
+ld.ellipse(box(596, 226, 676, 306), fill=(222, 156, 92, 150))
 ld.ellipse(box(440, 120, 560, 210), fill=(222, 156, 92, 160))
 for sx, sy, ln in [(470, 262, 92), (492, 204, 88), (522, 150, 72)]:
     ld.line([(sc(sx), sc(sy)), (sc(sx + ln), sc(sy - 30))], fill=(250, 226, 182, 255), width=sc(15))
     ld.line([(sc(sx), sc(sy)), (sc(sx + ln), sc(sy - 30))], fill=(255, 240, 206, 255), width=sc(7))
-loaf = loaf.rotate(-14, center=(sc(536), sc(300)), resample=Image.BICUBIC)
+loaf = loaf.rotate(-21, center=(sc(536), sc(310)), resample=Image.BICUBIC)
 img.paste(Image.alpha_composite(img.convert("RGBA"), loaf).convert("RGB"), (0, 0))
 d = ImageDraw.Draw(img, "RGBA")
 # flour dusting on loaf + a triumphant little flag
